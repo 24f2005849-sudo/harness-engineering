@@ -501,7 +501,21 @@ async def home():
     }
 
 
-@app.post("/classify")
+@app.post(
+    "/classify",
+    openapi_extra={
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    }
+)
 async def classify_batch(request: Request):
 
     if request.headers.get(
