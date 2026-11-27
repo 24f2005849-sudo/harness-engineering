@@ -545,8 +545,6 @@ async def classify_batch(request: Request):
     if not isinstance(cases, list):
         raise HTTPException(400, "Cases must be a list")
 
-    if len(cases) != 24:
-        raise HTTPException(400, "Expected 24 cases")
 
     results = []
     seen = set()
